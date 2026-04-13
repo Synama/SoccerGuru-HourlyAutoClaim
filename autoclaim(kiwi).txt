@@ -1,0 +1,46 @@
+// ==UserScript==
+// @name         SoccerGuru Auto Claimer
+// @namespace    AutoClaimerBot
+// @version      1.0
+// @description  Autoclaim 
+// @author       S-13
+// @match        https://soccerguru.live/dashboard*
+// @grant        none
+// ==/UserScript==
+
+(function() {
+    'use strict';
+
+    function checkAndClaim() {
+        console.log("--- Checking Status ---");
+
+        // XPaths converted to CSS Selectors for JS
+        const timerElement = document.querySelector('#main-content div div div div:nth-child(3) div div div div:nth-child(3) span');
+        const claimButton = document.querySelector('#main-content div div div div:nth-child(3) div div div div:nth-child(2)');
+
+        if (timerElement && timerElement.innerText.trim() !== "") {
+            console.log("Timer found: " + timerElement.innerText);
+            // If there is a timer, we just wait (the script will run again in 1 minute)
+            return;
+        }
+
+        if (claimButton) {
+            // Random delay 5-15 seconds (human-like)
+            const delay = Math.floor(Math.random() * (15000 - 5000 + 1) + 5000);
+            console.log("Claim is ready! Clicking in " + (delay/1000) + "s...");
+
+            setTimeout(() => {
+                claimButton.click();
+                console.log("✅ Reward claimed at " + new Date().toLocaleTimeString());
+                // Refresh after 10 Seconds
+                setTimeout(() => { location.reload(); }, 10000);
+            }, delay);
+        }
+    }
+
+    // Run the check every 60 seconds
+    setInterval(checkAndClaim, 60000);
+    
+    // First check when page is loading
+    setTimeout(checkAndClaim, 5000);
+})();
