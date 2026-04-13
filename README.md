@@ -21,10 +21,11 @@ FOR ANDROID/PC
 2) Get ViolentMonkey from Extension store on Chrome
 3) Go to Extensions > Managage Extensions
 4) Enable Developer mode
-5) Open VilonetMonkey and choose "+" ro create a new script
-6) Delete Eveything and Paste the autoclaim(kiwi).txt
-7) Save&Close
-8) Enjoy
+5) Open soccerguru.live/dashboard and log in
+6) Open VilonetMonkey and choose "+" ro create a new script
+7) Delete Eveything and Paste the autoclaim(kiwi).txt
+8) Save&Close
+9) Enjoy
 
 This method requires the Android screen to be always on and the website to be active for it to work.
 I don't know if it can work in the background on PC Browser; I use the Python script for PC and ViolentMonkey with the script on Android.
